@@ -57,7 +57,7 @@ Visit <http://127.0.0.1:8765/> to review proposed actions. Independent recorder 
 
 ## Documentation
 
-[Getting started](docs/getting-started.md) · [Installation](docs/installation.md) · [Configuration](docs/configuration.md) · [Architecture](docs/architecture.md) · [Deployment](docs/deployment.md) · [Troubleshooting](docs/troubleshooting.md) · [Tests and benchmarks](docs/testing.md)
+[Documentation site](https://williamvdg.me/camera-audio-mod/) · [Quickstart](docs/quickstart.md) · [Getting started](docs/getting-started.md) · [Configuration](docs/configuration.md) · [Dashboard](docs/usage.md) · [API](docs/api.md) · [Deployment](docs/deployment.md) · [Troubleshooting](docs/troubleshooting.md) · [Development](docs/development.md)
 
 ## Support
 

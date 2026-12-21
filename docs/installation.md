@@ -20,7 +20,7 @@ Inspect recorder output locally and redact any camera URLs before sharing. Selec
 
 ## Native installation
 
-Run from this directory on the Linux target, with services stopped on upgrades. Review the installer before using sudo. Downloads require internet access during setup only. The installer leaves services stopped, config intact on upgrades and passwords outside YAML.
+Run from the repository root on the Linux target, with services stopped on upgrades. Review the installer before using sudo. Downloads require internet access during setup only. The installer leaves services stopped, config intact on upgrades and passwords outside YAML.
 
 ```sh
 sudo bash deploy/install.sh
@@ -42,6 +42,11 @@ for cam in living upstairs basement garage; do
   sudo setfacl -R -m u:cammod:rX "$dir"
   sudo find "$dir" -type d -exec setfacl -m d:u:cammod:rx {} +
 done
+```
+
+## Verify the installation
+
+```bash
 sudo -u cammod nvidia-smi
 sudo systemctl enable --now camera-whisper.service
 curl -f http://127.0.0.1:8181/health
@@ -51,4 +56,16 @@ curl -u admin http://127.0.0.1:8765/metrics
 sudo journalctl -fu camera-moderator
 ```
 
-Allow time for initial model load. Check the health result again after startup. Visit http://127.0.0.1:8765/ through an SSH tunnel or deploy behind TLS. The systemd unit enforces read-only recordings by default. Test first with four disposable directories configured as camera roots. Camera YAML overrides merge recursively into the default policy. The dashboard rewrites YAML atomically and removes comments. Reopen the page after an external edit. Restart both services after manual YAML or model changes. The dashboard shows the last 200 flagged rows and 60 recent jobs plus errors, pending work and quarantine.
+Allow time for initial model load. Check the health result again after startup. Visit <http://127.0.0.1:8765/> through an SSH tunnel or deploy behind TLS. The systemd unit enforces read-only recordings by default. Test first with four disposable directories configured as camera roots. Camera YAML overrides merge recursively into the default policy. The dashboard rewrites YAML atomically and removes comments. Reopen the page after an external edit. Restart both services after manual YAML or model changes. The dashboard shows the last 200 flagged rows and 60 recent jobs plus errors, pending work and quarantine.
+
+## Docker
+
+The [Compose deployment](deployment.md#optional-docker) runs the web application and workers in a container. It still needs the native Whisper service, model cache, lock file and service account.
+
+## Upgrading
+
+Back up the SQLite state, configuration and quarantine together. Stop both services, update the checkout and rerun `sudo bash deploy/install.sh`. The installer retains existing configuration files. Compare them with the [current example](configuration.md#complete-example) and repeat the verification steps before allowing writes.
+
+## Uninstalling
+
+Restore any wanted recordings before removing units or accounts. Follow [Backup and recovery](deployment.md#backup-and-recovery) to preserve the recorder and existing storage.

@@ -1,7 +1,7 @@
 # Troubleshooting
 
 | Symptom | Check |
-|---|---|
+| --- | --- |
 | Startup rejected | Check example.yaml field names, quoted "off", decimal thresholds, absolute canonical paths, directory overlap, metadata horizon and environment password. |
 | Health 503 | Check both units, local /health on port 8181, camera mounts, nvidia-smi, model weights and recent terminal failures. The ASR health handler can be busy during requests. |
 | CUDA startup fails | Check toolkit selection, device nodes, driver and sm_61 with cuobjdump. Free VRAM or reduce concurrent workloads. Try gpu_required false on fixtures to isolate the CPU path. |

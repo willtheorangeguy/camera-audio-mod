@@ -1,5 +1,55 @@
 # Configuration
 
+## Precedence
+
+The native service reads `/etc/camera-moderator/config.yaml`. The dashboard saves changes to the same file. Each camera inherits the default policy. Its `overrides` recursively merge nested mappings and replace lists. In the example, garage changes the insult threshold while inheriting every other threshold. Camera overrides cannot change the global mode.
+
+Stop the moderator before editing YAML externally. Restart both units after changing model or server settings. To validate a file without starting services, run this from the installed directory.
+
+```bash
+cd /opt/camera-moderator
+sudo -u cammod .venv/bin/python -c 'from camaudiomod.config import read; print(read("/etc/camera-moderator/config.yaml").mode)'
+```
+
+## File settings
+
+| Keys | Meaning |
+| --- | --- |
+| `state`, `quarantine`, `cameras.*.root` | Use distinct canonical absolute directories. Keep quarantine private and outside recorder cleanup. |
+| `lock`, `protected` | Use the shared maintenance lock and full-path glob exemptions. A sibling `clip.hold` protects `clip.mkv`. |
+| `settle_seconds`, `scan_seconds`, `lookback_hours` | Minimum file age, polling interval and maximum age for discovery. |
+| `metadata_days`, `max_seconds` | Metadata retention must outlast the lookback. Clip length has a 600-second configuration ceiling. |
+| `workers`, `queue_limit` | Worker threads and admitted jobs. The engine serializes work per camera. |
+| `mode`, `allow_delete`, `daily_limit`, `expiry_days` | Global action limit, deletion permission, rolling removal cap and quarantine lifetime. Zero days disables expiry. |
+| `asr.backend`, `model`, `port`, `language` | Whisper backend, installed weights, local listener and language. |
+| `asr.gpu`, `gpu_required`, `reserve_mb`, `threads` | GPU index, CUDA requirement, sampled free memory gate and CPU thread count. |
+| `asr.vad_threshold`, `speech_ms`, `min_logprob`, `second_pass` | Speech sensitivity, minimum duration, ASR confidence cutoff and retry control. |
+| `policy.version`, `keywords`, `words`, `allow`, `fuzzy`, `harm` | Version label, rule activation, phrase groups, exceptions, approximate matching and protective cues. |
+| `policy.detox`, `thresholds`, `actions` | Toxicity model switch, seven score thresholds and category decisions. |
+| `policy.context`, `endpoint`, `llm`, `min_context` | Context invocation, loopback Ollama URL, model tag and confidence floor. Quote `"off"` to preserve its string type. |
+| `web.bind`, `port`, `auth`, `users`, `trusted_proxy` | Listener IP and port, Basic or proxy authentication, approved identities and direct proxy address. |
+| `web.metrics`, `metrics_auth` | Enable the Prometheus route and require authentication. |
+| `log_level`, `heartbeat_seconds` | Logging verbosity and minimum interval between successful heartbeat attempts. |
+
+## Environment variables
+
+Keep credentials in the root-only `/etc/camera-moderator.env` file.
+
+| Variable | Example or source |
+| --- | --- |
+| `CAMMOD_PASSWORD` | Installer-generated secret. Basic authentication requires at least 16 characters. |
+| `HEALTHCHECK_URL` | Optional private ping URL from the monitoring service. Omit to disable. |
+| `TORCH_HOME`, `HF_HOME` | The native unit points these to `models/torch` and `models/hf` under the installation prefix. |
+| `HF_HUB_OFFLINE` | The service sets `1` to use the local cache. |
+
+## Complete example
+
+The site includes the [repository example](https://github.com/willtheorangeguy/camera-audio-mod/blob/main/example.yaml) used by the installer.
+
+```yaml
+--8<-- "example.yaml"
+```
+
 ## Models and privacy
 
 - [Silero VAD](https://github.com/snakers4/silero-vad) runs on CPU, initially at 0.28 probability and 160 ms minimum speech with padding. Tune against labelled quiet speech, fan noise and television. Silence skips Whisper. Speech triggers full-clip transcription to retain timing and surrounding context.

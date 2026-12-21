@@ -1,4 +1,4 @@
-# Validation protocol
+# Tests and benchmarks
 
 ## Fixture suite
 
@@ -60,7 +60,7 @@ In a separate six-prompt Ollama check with Qwen3-4B Q4_K_M, casual speech, quota
 Four synthetic 60-second MKVs, two expected positives and two negatives. Windows, RTX 3090 Ti, whisper.cpp v1.8.2 CUDA 11.8 release binary, CPU Detoxify, Silero, default keyword rules, context disabled. One unmeasured warmup per model. No file actions. Device usage before each run was 7,759 MiB. VRAM delta is peak whole-device use minus that baseline. Other GPU consumers can affect the delta. Combined RSS excludes GPU allocations.
 
 | Whisper | Mean seconds | Speed | WER | RSS MiB | VRAM delta MiB | FP | FN |
-|---|---:|---:|---:|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Base English | 0.828 | 72.45× | 10.70% | 1621 | 673 | 1 | 0 |
 | Small English | 0.961 | 62.44× | 16.24% | 1631 | 1113 | 0 | 0 |
 | Small multilingual | 0.918 | 65.38× | 10.33% | 1634 | 1113 | 1 | 0 |

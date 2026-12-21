@@ -19,3 +19,11 @@ site/
 *.bin
 *.gguf
 *.env
+
+# Shared MkDocs assets
+docs/stylesheets/
+docs/javascript/
+docs/images/favicon.svg
+overrides/main.html
+overrides/partials/
+overrides/.icons/

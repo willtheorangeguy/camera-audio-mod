@@ -13,13 +13,21 @@ copyright: Copyright &copy; willtheorangeguy
 
 nav:
   - Home: index.md
+  - Quickstart: quickstart.md
   - Getting started: getting-started.md
   - Guides:
       - Installation: installation.md
       - Configuration: configuration.md
+      - Dashboard: usage.md
       - Deployment: deployment.md
       - Troubleshooting: troubleshooting.md
+  - Reference:
+      - HTTP API: api.md
+      - FAQ: faq.md
+      - Limitations: roadmap.md
   - Development:
+      - Development: development.md
+      - CI and publishing: ci-cd.md
       - Architecture: architecture.md
       - Tests and benchmarks: testing.md
   - About:
@@ -27,3 +35,6 @@ nav:
       - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
       - Code of Conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
       - Security: https://github.com/willtheorangeguy/.github/blob/main/SECURITY.md
+
+exclude_docs: |
+  docs.instructions.md
