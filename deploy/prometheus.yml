@@ -1,0 +1,8 @@
+scrape_configs:
+  - job_name: camera-moderator
+    scrape_interval: 30s
+    basic_auth:
+      username: admin
+      password_file: /etc/prometheus/secrets/cammod
+    static_configs:
+      - targets: ['127.0.0.1:8765']

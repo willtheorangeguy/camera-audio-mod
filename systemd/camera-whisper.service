@@ -1,0 +1,20 @@
+[Unit]
+Description=Local camera Whisper inference
+After=local-fs.target
+[Service]
+User=cammod
+WorkingDirectory=/opt/camera-moderator
+ExecStart=/opt/camera-moderator/.venv/bin/python -m camaudiomod.launch /etc/camera-moderator/config.yaml
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+StandardOutput=null
+StandardError=journal
+LimitCORE=0
+[Install]
+WantedBy=multi-user.target

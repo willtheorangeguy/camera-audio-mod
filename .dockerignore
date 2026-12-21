@@ -1,0 +1,4 @@
+*
+!*.txt
+!camaudiomod/
+**/__pycache__/

@@ -1,0 +1,73 @@
+state: /var/lib/camera-moderator
+quarantine: /media/camera-quarantine
+lock: /run/lock/camera-maintenance.lock
+cameras:
+  living: {root: /media/recordings/living}
+  upstairs: {root: /media/recordings/upstairs}
+  basement: {root: /media/recordings/basement}
+  garage:
+    root: /media/recordings/garage
+    overrides: {actions: {profanity: flag}, thresholds: {insult: 0.98}}
+mode: dry-run
+allow_delete: false
+daily_limit: 10
+expiry_days: 0
+metadata_days: 90
+lookback_hours: 24
+settle_seconds: 100
+scan_seconds: 15
+queue_limit: 120
+workers: 2
+max_seconds: 125
+protected: ["*/protected/*", "*_hold.mkv"]
+asr:
+  backend: whisper.cpp
+  model: small.en
+  port: 8181
+  gpu: 0
+  gpu_required: true
+  reserve_mb: 1024
+  threads: 4
+  vad_threshold: 0.28
+  speech_ms: 160
+  min_logprob: -0.55
+  second_pass: true
+  language: en
+policy:
+  version: "1"
+  keywords: true
+  words:
+    profanity: ["damn", "shit", "fuck"]
+    harassment: ["you worthless idiot"]
+  allow: ["damn good"]
+  fuzzy: false
+  harm: ["kill", "hurt", "suicide", "help me", "shoot", "weapon"]
+  detox: true
+  thresholds:
+    toxicity: 0.94
+    severe_toxicity: 0.90
+    obscene: 0.93
+    insult: 0.94
+    identity_attack: 0.90
+    threat: 0.35
+    sexual_explicit: 0.90
+  actions:
+    profanity: flag
+    harassment: quarantine
+    obscene: flag
+    sexual_explicit: quarantine
+    threat: flag
+  context: "off" # off, candidates, always
+  endpoint: http://127.0.0.1:11434
+  llm: qwen3:4b-q4_K_M
+  min_context: 0.90
+web:
+  bind: 127.0.0.1
+  port: 8765
+  auth: basic
+  trusted_proxy: 127.0.0.1
+  users: ["admin"]
+  metrics: true
+  metrics_auth: true
+log_level: INFO
+heartbeat_seconds: 60

@@ -1,0 +1,26 @@
+[Unit]
+Description=Recording audio moderation
+After=camera-whisper.service network-online.target
+Wants=camera-whisper.service
+RequiresMountsFor=/media/recordings
+[Service]
+User=cammod
+Group=cammod
+WorkingDirectory=/opt/camera-moderator
+EnvironmentFile=/etc/camera-moderator.env
+Environment=TORCH_HOME=/opt/camera-moderator/models/torch HF_HOME=/opt/camera-moderator/models/hf HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/camera-moderator/.venv/bin/python -m camaudiomod.app /etc/camera-moderator/config.yaml
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=100
+UMask=0077
+NoNewPrivileges=yes
+AmbientCapabilities=CAP_LEASE
+CapabilityBoundingSet=CAP_LEASE
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/camera-moderator /etc/camera-moderator /run/lock/camera-maintenance.lock
+LimitCORE=0
+[Install]
+WantedBy=multi-user.target

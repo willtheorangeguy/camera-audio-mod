@@ -1,0 +1,17 @@
+services:
+  moderator:
+    build: .
+    restart: unless-stopped
+    user: "${CAMMOD_UID}:${CAMMOD_GID}"
+    network_mode: host
+    read_only: true
+    tmpfs: [/tmp]
+    env_file: /etc/camera-moderator.env
+    gpus: all
+    cap_add: [LEASE]
+    volumes:
+      - /media/recordings:/media/recordings:ro
+      - /var/lib/camera-moderator:/var/lib/camera-moderator
+      - /etc/camera-moderator:/etc/camera-moderator
+      - /opt/camera-moderator/models:/opt/camera-moderator/models:ro
+      - /run/lock/camera-maintenance.lock:/run/lock/camera-maintenance.lock

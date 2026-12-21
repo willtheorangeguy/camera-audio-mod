@@ -1,0 +1,29 @@
+INHERIT: .mkdocs-shared/shared/mkdocs.base.yml
+
+site_name: Camera Audio Mod
+site_description: Local speech moderation for security camera recordings.
+site_author: willtheorangeguy
+site_url: https://williamvdg.me/camera-audio-mod/
+
+repo_url: https://github.com/willtheorangeguy/camera-audio-mod
+repo_name: willtheorangeguy/camera-audio-mod
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; willtheorangeguy
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Guides:
+      - Installation: installation.md
+      - Configuration: configuration.md
+      - Deployment: deployment.md
+      - Troubleshooting: troubleshooting.md
+  - Development:
+      - Architecture: architecture.md
+      - Tests and benchmarks: testing.md
+  - About:
+      - License: license.md
+      - Contributing: https://github.com/willtheorangeguy/.github/blob/main/CONTRIBUTING.md
+      - Code of Conduct: https://github.com/willtheorangeguy/.github/blob/main/CODE_OF_CONDUCT.md
+      - Security: https://github.com/willtheorangeguy/.github/blob/main/SECURITY.md
